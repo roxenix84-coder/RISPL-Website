@@ -6,6 +6,12 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { Users } from './collections/Users'
+import { LegalApprovals } from './collections/LegalApprovals'
+import { Enquiries } from './collections/Enquiries'
+import { Submissions } from './collections/Submissions'
+import { StatePages } from './collections/StatePages'
+import { Plantations } from './collections/Plantations'
+import { Articles } from './collections/Articles'
 import { assertGates } from './lib/gates'
 
 assertGates()
@@ -18,7 +24,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users],
+  collections: [Users, LegalApprovals, Enquiries, Submissions, StatePages, Plantations, Articles],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
