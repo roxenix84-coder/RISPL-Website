@@ -25,11 +25,11 @@ async function main() {
       console.log('Created State page draft:', state)
     }
   }
-  console.log('Seed done.')
-  process.exit(0)
+  process.stdout.write('Seed done.\n')
+  await payload.destroy()
 }
 
 main().catch((e) => {
-  console.error(e)
-  process.exit(1)
+  process.stderr.write(String(e) + '\n')
+  process.exitCode = 1
 })

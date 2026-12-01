@@ -9,6 +9,7 @@ type Page = { id: string; name: string; sections: Section[] }
 /** Loads content/copy.json into the copy-slots collection. Safe to re-run: creates missing slots, updates existing ones. */
 async function main() {
   const deck = JSON.parse(readFileSync('content/copy.json', 'utf8')) as { lineCount: number; pages: Page[] }
+  process.stdout.write('Importing copy deck...\n')
   const payload = await getPayload({ config })
   let created = 0, updated = 0
   for (const page of deck.pages) {
@@ -26,7 +27,9 @@ async function main() {
     }
   }
   const total = await payload.count({ collection: 'copy-slots' })
-  console.log(`created ${created}, updated ${updated}, total in database ${total.totalDocs}, expected ${deck.lineCount}`)
-  process.exit(total.totalDocs === deck.lineCount ? 0 : 1)
+  const msg = `created ${created}, updated ${updated}, total in database ${total.totalDocs}, expected ${deck.lineCount}`
+  process.stdout.write(msg + '\n')
+  process.exitCode = total.totalDocs === deck.lineCount ? 0 : 1
+  await payload.destroy()
 }
-main().catch((e) => { console.error(e); process.exit(1) })
+main().catch((e) => { process.stderr.write(String(e) + '\n'); process.exitCode = 1 })
