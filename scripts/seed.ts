@@ -29,7 +29,9 @@ async function main() {
   await payload.destroy()
 }
 
-main().catch((e) => {
+try {
+  await main()
+} catch (e) {
   process.stderr.write(String(e) + '\n')
   process.exitCode = 1
-})
+}

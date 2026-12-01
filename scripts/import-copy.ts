@@ -32,4 +32,9 @@ async function main() {
   process.exitCode = total.totalDocs === deck.lineCount ? 0 : 1
   await payload.destroy()
 }
-main().catch((e) => { process.stderr.write(String(e) + '\n'); process.exitCode = 1 })
+try {
+  await main()
+} catch (e) {
+  process.stderr.write(String(e) + '\n')
+  process.exitCode = 1
+}
