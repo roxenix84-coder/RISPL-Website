@@ -1,0 +1,32 @@
+import config from '@payload-config'
+import { readFileSync } from 'node:fs'
+import { getPayload } from 'payload'
+
+type Line = { id: string; element: string; copy: string; maxCharacters: number | null; status: string; onGoLiveDay: string; goLiveText: string | null; kind: string }
+type Section = { id: string; name: string; lines: Line[] }
+type Page = { id: string; name: string; sections: Section[] }
+
+/** Loads content/copy.json into the copy-slots collection. Safe to re-run: creates missing slots, updates existing ones. */
+async function main() {
+  const deck = JSON.parse(readFileSync('content/copy.json', 'utf8')) as { lineCount: number; pages: Page[] }
+  const payload = await getPayload({ config })
+  let created = 0, updated = 0
+  for (const page of deck.pages) {
+    for (const sec of page.sections) {
+      for (const l of sec.lines) {
+        const data = {
+          lineId: l.id, pageId: page.id, page: page.name, sectionId: sec.id, section: sec.name, element: l.element,
+          kind: l.kind as never, copy: l.copy, maxCharacters: l.maxCharacters ?? undefined,
+          status: l.status as never, onGoLiveDay: l.onGoLiveDay as never, goLiveText: l.goLiveText ?? undefined,
+        }
+        const found = await payload.find({ collection: 'copy-slots', where: { lineId: { equals: l.id } }, limit: 1, depth: 0 })
+        if (found.totalDocs === 0) { await payload.create({ collection: 'copy-slots', data }); created++ }
+        else { await payload.update({ collection: 'copy-slots', id: found.docs[0].id, data }); updated++ }
+      }
+    }
+  }
+  const total = await payload.count({ collection: 'copy-slots' })
+  console.log(`created ${created}, updated ${updated}, total in database ${total.totalDocs}, expected ${deck.lineCount}`)
+  process.exit(total.totalDocs === deck.lineCount ? 0 : 1)
+}
+main().catch((e) => { console.error(e); process.exit(1) })

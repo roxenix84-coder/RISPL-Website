@@ -12,6 +12,7 @@ import { Submissions } from './collections/Submissions'
 import { StatePages } from './collections/StatePages'
 import { Plantations } from './collections/Plantations'
 import { Articles } from './collections/Articles'
+import { CopySlots } from './collections/CopySlots'
 import { assertGates } from './lib/gates'
 
 assertGates()
@@ -28,7 +29,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users, LegalApprovals, Enquiries, Submissions, StatePages, Plantations, Articles],
+  collections: [Users, LegalApprovals, Enquiries, Submissions, StatePages, Plantations, Articles, CopySlots],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

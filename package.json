@@ -17,9 +17,10 @@
     "db:migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "db:migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "db:seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts",
-    "test": "node --experimental-strip-types --no-warnings tests/switches.test.mts",
+    "test": "node --experimental-strip-types --no-warnings tests/switches.test.mts && node --experimental-strip-types --no-warnings tests/copy.test.mts",
     "mail:test": "node --experimental-strip-types --no-warnings scripts/sender-test.ts",
-    "vercel-build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && next build"
+    "vercel-build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && next build",
+    "db:import-copy": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import-copy.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
