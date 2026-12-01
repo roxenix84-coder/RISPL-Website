@@ -17,7 +17,8 @@
     "db:migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "db:migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "db:seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts",
-    "test": "node --experimental-strip-types --no-warnings tests/switches.test.mts"
+    "test": "node --experimental-strip-types --no-warnings tests/switches.test.mts",
+    "mail:test": "node --experimental-strip-types --no-warnings scripts/sender-test.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
