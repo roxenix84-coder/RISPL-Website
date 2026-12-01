@@ -16,6 +16,10 @@ import { assertGates } from './lib/gates'
 
 assertGates()
 
+if (!process.env.PAYLOAD_SECRET && process.env.NEXT_PHASE !== 'phase-production-build') {
+  throw new Error('PAYLOAD_SECRET is required.')
+}
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -29,7 +33,9 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '' },
+    pool: { connectionString: process.env.DATABASE_URL || '', max: 10 },
+    migrationDir: path.resolve(dirname, 'migrations'),
+    push: process.env.DB_PUSH === 'true',
   }),
   sharp,
 })

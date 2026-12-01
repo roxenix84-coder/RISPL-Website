@@ -1,0 +1,20 @@
+# Local development database. Run: npm run db:up
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rispl
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: rispl
+    ports:
+      - '5432:5432'
+    volumes:
+      - rispl_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U rispl -d rispl']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  rispl_pgdata:

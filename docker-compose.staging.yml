@@ -1,0 +1,35 @@
+# Single-server staging (Oracle Cloud Always Free or RISPL's server). TLS is handled by the CDN
+# (Cloudflare) or a reverse proxy in front of port 3000; that choice is still open (TD5).
+services:
+  app:
+    image: ${APP_IMAGE:-ghcr.io/roxenix84-coder/rispl-website:latest}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://rispl:${POSTGRES_PASSWORD}@db:5432/rispl
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '3000:3000'
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://localhost:3000/api/health || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rispl
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: rispl
+    volumes:
+      - rispl_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U rispl -d rispl']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  rispl_pgdata:

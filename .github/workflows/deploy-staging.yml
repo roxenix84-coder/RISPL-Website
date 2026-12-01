@@ -1,0 +1,57 @@
+name: Deploy staging
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+jobs:
+  deploy:
+    # Runs only after CI passed on main, and only once staging is switched on.
+    if: ${{ vars.STAGING_DEPLOY == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v3
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/rispl-website:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/rispl-website:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Deploy over SSH, health check, roll back on failure
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_SSH_USER }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          script_stop: true
+          script: |
+            cd ~/rispl-website
+            PREV=$(docker inspect --format '{{.Config.Image}}' rispl-website-app-1 2>/dev/null || echo "")
+            export APP_IMAGE=ghcr.io/${{ github.repository_owner }}/rispl-website:${{ github.sha }}
+            docker pull "$APP_IMAGE"
+            docker compose -f docker-compose.staging.yml up -d
+            for i in $(seq 1 20); do
+              if curl -fsS http://localhost:3000/api/health >/dev/null; then echo "healthy"; exit 0; fi
+              sleep 6
+            done
+            echo "unhealthy: rolling back to $PREV"
+            if [ -n "$PREV" ]; then APP_IMAGE="$PREV" docker compose -f docker-compose.staging.yml up -d; fi
+            exit 1

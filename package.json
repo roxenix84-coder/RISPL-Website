@@ -11,7 +11,13 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "db:migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
+    "db:seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts",
+    "test": "node --experimental-strip-types --no-warnings tests/switches.test.mts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
@@ -32,5 +38,7 @@
     "@types/react-dom": "19.3.0",
     "typescript": "5.9.3"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }
