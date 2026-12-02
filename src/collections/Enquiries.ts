@@ -20,6 +20,7 @@ export const Enquiries: CollectionConfig = {
       name: 'kind',
       type: 'select',
       required: true,
+      index: true,
       options: [
         { label: 'F-01 Land assessment request', value: 'F-01' },
         { label: 'F-02 Consultation booking', value: 'F-02' },
@@ -56,6 +57,7 @@ export const Enquiries: CollectionConfig = {
       name: 'isTest',
       type: 'checkbox',
       defaultValue: false,
+      index: true,
       access: { update: hasRoleField('admin', 'editor') },
       admin: { description: 'Test rows are deleted by the go-live clean-up script' },
     },

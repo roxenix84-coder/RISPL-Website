@@ -1,5 +1,13 @@
 {
   "framework": "nextjs",
   "buildCommand": "npm run vercel-build",
-  "regions": ["bom1"]
+  "regions": [
+    "bom1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/retention",
+      "schedule": "30 21 * * *"
+    }
+  ]
 }

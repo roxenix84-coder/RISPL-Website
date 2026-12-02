@@ -20,7 +20,9 @@
     "test": "node --experimental-strip-types --no-warnings tests/switches.test.mts && node --experimental-strip-types --no-warnings tests/copy.test.mts && node --experimental-strip-types --no-warnings tests/redirects.test.mts && node --experimental-strip-types --no-warnings tests/forms.test.mts",
     "mail:test": "node --experimental-strip-types --no-warnings scripts/sender-test.ts",
     "vercel-build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && next build",
-    "db:import-copy": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import-copy.ts"
+    "db:import-copy": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import-copy.ts",
+    "db:cleanup-tests": "payload run scripts/cleanup-tests.ts",
+    "db:cleanup-tests:yes": "cross-env CLEANUP_CONFIRM=yes payload run scripts/cleanup-tests.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
