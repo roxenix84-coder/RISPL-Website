@@ -28,6 +28,8 @@ export const Enquiries: CollectionConfig = {
         { label: 'F-05 Newsletter sign-up', value: 'F-05' },
       ],
     },
+    { name: 'reference', type: 'text', unique: true, index: true, admin: { readOnly: true, description: 'Opaque reference shown to the visitor, unrelated to the row id' } },
+    { name: 'details', type: 'json', admin: { description: 'Form answers with no column of their own (water, current use, who decides, meeting times, programme)' } },
     { name: 'name', type: 'text' },
     { name: 'phone', type: 'text' },
     { name: 'email', type: 'email' },

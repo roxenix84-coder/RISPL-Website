@@ -17,18 +17,22 @@ export async function addSubscriber(email: string, groupIds: string[] = []) {
   return res.json()
 }
 
-/** Alert to staff. Carries only kind, State and size, never personal data (Stage 3 rule). */
-export async function sendAlert(to: string, alert: { kind: string; state?: string; size?: string }) {
+/** Transactional mail through Sender. Never put personal data in anything sent to staff. */
+export async function sendMail(to: string, subject: string, html: string) {
   const res = await fetch(`${API}/message/send`, {
     method: 'POST',
     headers: headers(),
-    body: JSON.stringify({
-      from: { email: process.env.SENDER_FROM_EMAIL, name: 'RISPL website' },
-      to: { email: to },
-      subject: `New ${alert.kind} enquiry`,
-      html: `<p>New ${alert.kind} enquiry. State: ${alert.state ?? 'n/a'}. Size: ${alert.size ?? 'n/a'}. Open the admin to view it.</p>`,
-    }),
+    body: JSON.stringify({ from: { email: process.env.SENDER_FROM_EMAIL, name: 'RISPL website' }, to: { email: to }, subject, html }),
   })
   if (!res.ok) throw new Error(`Sender responded ${res.status}`)
   return res.json()
+}
+
+/** Alert to staff. Carries only kind, State and size, never personal data (Stage 3 rule). */
+export async function sendAlert(to: string, alert: { kind: string; state?: string; size?: string }) {
+  return sendMail(
+    to,
+    `New ${alert.kind} enquiry`,
+    `<p>New ${alert.kind} enquiry. State: ${alert.state ?? 'n/a'}. Size: ${alert.size ?? 'n/a'}. Open the admin to view it.</p>`,
+  )
 }
