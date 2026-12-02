@@ -106,10 +106,11 @@ export function resolve(input: { host: string; scheme: string; path: string; sea
   const search = input.search ?? ''
   const q = cleanQuery(search)
 
-  // Other domain RISPL used to own: home goes home, the rest is open (not mapped yet).
+  // Other domain RISPL used to own: each old page goes to its new equivalent; retired policy pages are gone (410); anything else is a 404, never guessed.
   const other = (data.otherDomains as Record<string, Record<string, string>>)[host.replace(/^www\./, '')]
   if (other) {
     const dest = other[trimSlash(input.path.toLowerCase())]
+    if (dest === '410') return { status: 410, rule: 'PR-06-gone' }
     return dest ? { status: 301, location: `https://${CANON}${dest}`, rule: 'PR-06' } : { status: 404, rule: 'PR-06-OPEN' }
   }
 
