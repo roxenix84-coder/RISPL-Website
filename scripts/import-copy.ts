@@ -16,7 +16,7 @@ async function main() {
   const payload = await getPayload({ config })
 
   const existing = await payload.find({ collection: 'copy-slots', limit: 2000, pagination: false, depth: 0 })
-  const byLine = new Map(existing.docs.map((d) => [String((d as { lineId: string }).lineId), d as unknown as Record<string, unknown> & { id: number | string }]))
+  const byLine = new Map(existing.docs.map((d) => [String((d as unknown as { lineId: string }).lineId), d as unknown as Record<string, unknown> & { id: number | string }]))
   process.stdout.write(`Already in database: ${byLine.size}\n`)
 
   let created = 0, updated = 0, unchanged = 0
