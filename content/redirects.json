@@ -1,0 +1,507 @@
+{
+ "canonicalHost": "royalindiansandalwood.com",
+ "junkPatterns": [
+  {
+   "id": "PR-04a",
+   "regex": "^/\\?c=[a-z0-9]+/?$"
+  },
+  {
+   "id": "PR-04b",
+   "regex": "^/shops/[a-z]+/[a-z0-9]+/?$"
+  },
+  {
+   "id": "PR-04c",
+   "regex": "^/\\?[a-z]+/\\d{8,}/?$"
+  },
+  {
+   "id": "PR-04d",
+   "regex": "^/[a-z]+/(?:[a-z]+/)?(?:[a-z]\\d){3,}[a-z0-9]*/?$"
+  },
+  {
+   "id": "PR-04e",
+   "regex": "^/[a-z]+/[a-z]+/\\d{8,}/?$"
+  }
+ ],
+ "exact": [
+  {
+   "from": "/about",
+   "status": 301,
+   "rule": "PR-01",
+   "to": "/about/"
+  },
+  {
+   "from": "/services",
+   "status": 301,
+   "rule": "PR-01",
+   "to": "/services/"
+  },
+  {
+   "from": "/services",
+   "status": 301,
+   "rule": "PR-01",
+   "to": "/services/"
+  },
+  {
+   "from": "/sandalwoodplantation",
+   "status": 301,
+   "rule": "AM",
+   "to": "/services/planting/"
+  },
+  {
+   "from": "/farmlandplantation",
+   "status": 301,
+   "rule": "AM",
+   "to": "/services/planting/"
+  },
+  {
+   "from": "/plantationservices",
+   "status": 301,
+   "rule": "AM",
+   "to": "/services/planting/"
+  },
+  {
+   "from": "/villa_bungalow",
+   "status": 301,
+   "rule": "AM",
+   "to": "/who-we-work-with/developers/"
+  },
+  {
+   "from": "/maintenance",
+   "status": 301,
+   "rule": "AM",
+   "to": "/services/yearly-care/"
+  },
+  {
+   "from": "/heartwoodassessment",
+   "status": 301,
+   "rule": "AM",
+   "to": "/how-it-works/"
+  },
+  {
+   "from": "/training_modules",
+   "status": 301,
+   "rule": "AM",
+   "to": "/services/training/"
+  },
+  {
+   "from": "/consultancy",
+   "status": 301,
+   "rule": "AM",
+   "to": "/services/consultation/"
+  },
+  {
+   "from": "/csr",
+   "status": 301,
+   "rule": "AM",
+   "to": "/who-we-work-with/temples-and-trusts/"
+  },
+  {
+   "from": "/csr",
+   "status": 301,
+   "rule": "PR-01",
+   "to": "/who-we-work-with/temples-and-trusts/"
+  },
+  {
+   "from": "/our-work",
+   "status": 301,
+   "rule": "AM",
+   "to": "/plantations/"
+  },
+  {
+   "from": "/contact-us",
+   "status": 301,
+   "rule": "AM",
+   "to": "/contact/"
+  },
+  {
+   "from": "/bookflip",
+   "status": 301,
+   "rule": "AM",
+   "to": "/services/"
+  },
+  {
+   "from": "/privacy-policy",
+   "status": 301,
+   "rule": "AM",
+   "to": "/privacy/"
+  },
+  {
+   "from": "/terms-conditions-policy",
+   "status": 301,
+   "rule": "AM",
+   "to": "/terms/"
+  },
+  {
+   "from": "/return-refund-policy",
+   "status": 301,
+   "rule": "AM",
+   "to": null,
+   "pendingExternal": "Sandaura refund policy"
+  },
+  {
+   "from": "/har-ghar-chandan",
+   "status": 301,
+   "rule": "AM",
+   "to": null,
+   "pendingExternal": "Sandaura matching page"
+  },
+  {
+   "from": "/products",
+   "status": 301,
+   "rule": "PR-02",
+   "to": null,
+   "pendingExternal": "Sandaura shop"
+  },
+  {
+   "from": "/categories",
+   "status": 301,
+   "rule": "PR-02",
+   "to": null,
+   "pendingExternal": "Sandaura categories"
+  },
+  {
+   "from": "/handcraft",
+   "status": 410,
+   "rule": "AM"
+  },
+  {
+   "from": "/cart",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/checkout",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/order-confirmed",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/paymentsuccess",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/paymentfailure",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/login",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/dashboard",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/dashboard/user/profile",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/dashboard/user/orderhistory",
+   "status": 410,
+   "rule": "PR-03"
+  },
+  {
+   "from": "/dashboard/user/wishlist",
+   "status": 410,
+   "rule": "PR-03"
+  }
+ ],
+ "pendingExternalPatterns": [
+  {
+   "pattern": "/product/{slug}",
+   "rule": "PR-02",
+   "note": "one to one per record; unmapped gets 410"
+  },
+  {
+   "pattern": "/category/{slug}",
+   "rule": "PR-02",
+   "note": "one to one per record; unmapped gets 410"
+  }
+ ],
+ "register": [
+  {
+   "id": "P-001",
+   "name": "Home",
+   "pattern": "/",
+   "dynamic": false
+  },
+  {
+   "id": "P-010",
+   "name": "How it works: from land to harvest",
+   "pattern": "/how-it-works/",
+   "dynamic": false
+  },
+  {
+   "id": "P-011",
+   "name": "Your land, your trees: ownership and fees",
+   "pattern": "/how-it-works/ownership-and-fees/",
+   "dynamic": false
+  },
+  {
+   "id": "P-012",
+   "name": "Questions and answers",
+   "pattern": "/how-it-works/questions/",
+   "dynamic": false
+  },
+  {
+   "id": "P-020",
+   "name": "Services",
+   "pattern": "/services/",
+   "dynamic": false
+  },
+  {
+   "id": "P-021",
+   "name": "Land assessment",
+   "pattern": "/services/land-assessment/",
+   "dynamic": false
+  },
+  {
+   "id": "P-022",
+   "name": "Request a land assessment",
+   "pattern": "/services/land-assessment/request/",
+   "dynamic": false
+  },
+  {
+   "id": "P-023",
+   "name": "Private consultation",
+   "pattern": "/services/consultation/",
+   "dynamic": false
+  },
+  {
+   "id": "P-024",
+   "name": "Book a private consultation",
+   "pattern": "/services/consultation/book/",
+   "dynamic": false
+  },
+  {
+   "id": "P-025",
+   "name": "Planting",
+   "pattern": "/services/planting/",
+   "dynamic": false
+  },
+  {
+   "id": "P-026",
+   "name": "Yearly care",
+   "pattern": "/services/yearly-care/",
+   "dynamic": false
+  },
+  {
+   "id": "P-027",
+   "name": "Training",
+   "pattern": "/services/training/",
+   "dynamic": false
+  },
+  {
+   "id": "P-028",
+   "name": "Sign up for training",
+   "pattern": "/services/training/sign-up/{programme-slug}/",
+   "dynamic": true
+  },
+  {
+   "id": "P-030",
+   "name": "Who we work with",
+   "pattern": "/who-we-work-with/",
+   "dynamic": false
+  },
+  {
+   "id": "P-031",
+   "name": "Landowners and families",
+   "pattern": "/who-we-work-with/landowners/",
+   "dynamic": false
+  },
+  {
+   "id": "P-032",
+   "name": "Farmland developers and builders",
+   "pattern": "/who-we-work-with/developers/",
+   "dynamic": false
+  },
+  {
+   "id": "P-033",
+   "name": "Temples, mathas and trusts",
+   "pattern": "/who-we-work-with/temples-and-trusts/",
+   "dynamic": false
+  },
+  {
+   "id": "P-034",
+   "name": "Farmers with large land",
+   "pattern": "/who-we-work-with/farmers/",
+   "dynamic": false
+  },
+  {
+   "id": "P-040",
+   "name": "Sandalwood law by State",
+   "pattern": "/sandalwood-law/",
+   "dynamic": false
+  },
+  {
+   "id": "P-041",
+   "name": "State pages (set of 7: Karnataka, Maharashtra, Tamil Nadu, Kerala, Andhra Pradesh, Telangana, Gujarat)",
+   "pattern": "/sandalwood-law/{state}/",
+   "dynamic": true
+  },
+  {
+   "id": "P-050",
+   "name": "Our plantations",
+   "pattern": "/plantations/",
+   "dynamic": false
+  },
+  {
+   "id": "P-051",
+   "name": "Plantation pages (set of 10, each published only with consent)",
+   "pattern": "/plantations/{slug}/",
+   "dynamic": true
+  },
+  {
+   "id": "P-060",
+   "name": "About RISPL",
+   "pattern": "/about/",
+   "dynamic": false
+  },
+  {
+   "id": "P-061",
+   "name": "Our scientists and leadership",
+   "pattern": "/about/people/",
+   "dynamic": false
+  },
+  {
+   "id": "P-062",
+   "name": "Company documents",
+   "pattern": "/about/documents/",
+   "dynamic": false
+  },
+  {
+   "id": "P-070",
+   "name": "Journal",
+   "pattern": "/journal/",
+   "dynamic": false
+  },
+  {
+   "id": "P-071",
+   "name": "Guides",
+   "pattern": "/journal/guides/",
+   "dynamic": false
+  },
+  {
+   "id": "P-072",
+   "name": "Guide pages (set of 4: years and heartwood; protecting trees from theft; prices, years and risks: public facts, not promises; host plants and care)",
+   "pattern": "/journal/guides/{slug}/",
+   "dynamic": true
+  },
+  {
+   "id": "P-073",
+   "name": "Journal articles (set of 4 at launch, one more each week)",
+   "pattern": "/journal/{slug}/",
+   "dynamic": true
+  },
+  {
+   "id": "P-075",
+   "name": "Newsletter",
+   "pattern": "/journal/newsletter/",
+   "dynamic": false
+  },
+  {
+   "id": "P-076",
+   "name": "Check your email (newsletter)",
+   "pattern": "/journal/newsletter/check-your-email/",
+   "dynamic": false
+  },
+  {
+   "id": "P-077",
+   "name": "You are subscribed (newsletter)",
+   "pattern": "/journal/newsletter/confirmed/",
+   "dynamic": false
+  },
+  {
+   "id": "P-078",
+   "name": "You have unsubscribed (newsletter)",
+   "pattern": "/journal/newsletter/unsubscribed/",
+   "dynamic": false
+  },
+  {
+   "id": "P-090",
+   "name": "Contact",
+   "pattern": "/contact/",
+   "dynamic": false
+  },
+  {
+   "id": "P-091",
+   "name": "Request received: land assessment",
+   "pattern": "/services/land-assessment/request/received/",
+   "dynamic": false
+  },
+  {
+   "id": "P-092",
+   "name": "Request received: consultation",
+   "pattern": "/services/consultation/book/received/",
+   "dynamic": false
+  },
+  {
+   "id": "P-093",
+   "name": "Message received",
+   "pattern": "/contact/received/",
+   "dynamic": false
+  },
+  {
+   "id": "P-094",
+   "name": "Training sign-up received",
+   "pattern": "/services/training/sign-up/received/",
+   "dynamic": false
+  },
+  {
+   "id": "P-095",
+   "name": "Contact choices",
+   "pattern": "/contact/choices/",
+   "dynamic": false
+  },
+  {
+   "id": "P-100",
+   "name": "Privacy notice",
+   "pattern": "/privacy/",
+   "dynamic": false
+  },
+  {
+   "id": "P-101",
+   "name": "Terms of use",
+   "pattern": "/terms/",
+   "dynamic": false
+  },
+  {
+   "id": "P-102",
+   "name": "Accessibility statement",
+   "pattern": "/accessibility/",
+   "dynamic": false
+  },
+  {
+   "id": "P-110",
+   "name": "Site map",
+   "pattern": "/sitemap/",
+   "dynamic": false
+  }
+ ],
+ "oldSiteFiles": {
+  "gone": [
+   "/static/js/*.map"
+  ],
+  "goneImages": "/static/media/*.(jpg|png|webp)",
+  "booklet": {
+   "from": "^/static/media/services-booklet\\..*\\.pdf$",
+   "to": "/services/",
+   "status": 301
+  }
+ },
+ "otherDomains": {
+  "royalsandalwoodfarming.com": {
+   "/": "/"
+  }
+ },
+ "source": "RISPL \u2013 Architecture Data Workbook.xlsx, Redirect map and URL list tabs (29 Nov 2026)"
+}

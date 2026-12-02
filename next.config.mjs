@@ -6,6 +6,9 @@ const isProd = process.env.SITE_ENV === 'production'
 const nextConfig = {
   output: process.env.VERCEL ? undefined : 'standalone',
   poweredByHeader: false,
+  // Our address rules (proxy) own trailing slashes and case, so Next must not redirect first.
+  trailingSlash: true,
+  skipTrailingSlashRedirect: true,
   async headers() {
     const base = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
