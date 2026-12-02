@@ -6,12 +6,20 @@ type Line = { id: string; element: string; copy: string; maxCharacters: number |
 type Section = { id: string | null; name: string | null; lines: Line[] }
 type Page = { id: string; name: string; sections: Section[] }
 
-/** Loads content/copy.json into the copy-slots collection. Safe to re-run: creates missing slots, updates existing ones. */
+/**
+ * Loads content/copy.json into the copy-slots collection. Safe to re-run: creates missing slots and
+ * updates only the ones whose wording or status differs from the deck. Never deletes.
+ */
 async function main() {
   const deck = JSON.parse(readFileSync('content/copy.json', 'utf8')) as { lineCount: number; pages: Page[] }
   process.stdout.write('Importing copy deck...\n')
   const payload = await getPayload({ config })
-  let created = 0, updated = 0
+
+  const existing = await payload.find({ collection: 'copy-slots', limit: 2000, pagination: false, depth: 0 })
+  const byLine = new Map(existing.docs.map((d) => [String((d as { lineId: string }).lineId), d as unknown as Record<string, unknown> & { id: number | string }]))
+  process.stdout.write(`Already in database: ${byLine.size}\n`)
+
+  let created = 0, updated = 0, unchanged = 0
   const failed: string[] = []
   for (const page of deck.pages) {
     for (const sec of page.sections) {
@@ -22,18 +30,20 @@ async function main() {
           status: l.status as never, onGoLiveDay: l.onGoLiveDay as never, goLiveText: l.goLiveText ?? undefined,
         }
         try {
-        const found = await payload.find({ collection: 'copy-slots', where: { lineId: { equals: l.id } }, limit: 1, depth: 0 })
-        if (found.totalDocs === 0) { await payload.create({ collection: 'copy-slots', data }); created++ }
-        else { await payload.update({ collection: 'copy-slots', id: found.docs[0].id, data }); updated++ }
+          const cur = byLine.get(l.id)
+          if (!cur) { await payload.create({ collection: 'copy-slots', data }); created++ }
+          else if (cur.copy !== l.copy || cur.status !== l.status || cur.onGoLiveDay !== l.onGoLiveDay || (cur.goLiveText ?? null) !== (l.goLiveText ?? null)) {
+            await payload.update({ collection: 'copy-slots', id: cur.id, data }); updated++
+          } else unchanged++
         } catch (e) { failed.push(`${l.id}: ${String(e).slice(0, 160)}`) }
+        if ((created + updated) % 25 === 0 && created + updated > 0) process.stdout.write(`  ...${created} created, ${updated} updated\n`)
       }
     }
   }
   const total = await payload.count({ collection: 'copy-slots' })
-  const msg = `created ${created}, updated ${updated}, total in database ${total.totalDocs}, expected ${deck.lineCount}`
-  process.stdout.write(msg + '\n')
+  process.stdout.write(`created ${created}, updated ${updated}, unchanged ${unchanged}, total in database ${total.totalDocs}, expected ${deck.lineCount}\n`)
   if (failed.length) process.stdout.write(`${failed.length} lines failed:\n${failed.slice(0, 20).join('\n')}\n`)
-  process.exitCode = total.totalDocs === deck.lineCount ? 0 : 1
+  process.exitCode = total.totalDocs === deck.lineCount && failed.length === 0 ? 0 : 1
   await payload.destroy()
 }
 try {
